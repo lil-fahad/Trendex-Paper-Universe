@@ -1,0 +1,36 @@
+# ============================================================
+# Trendex Paper Universe - Main Configuration
+# ============================================================
+# Alpaca API credentials are loaded from environment variables.
+# Never commit real keys to version control.
+
+alpaca:
+  api_key: "${ALPACA_API_KEY}"
+  secret_key: "${ALPACA_SECRET_KEY}"
+  base_url: "https://paper-api.alpaca.markets"   # Paper trading endpoint
+
+universe:
+  max_symbols: 300          # Maximum number of symbols to trade
+  top_volume_filter: true   # If true, keep only top-volume symbols
+  exclude_otc: true         # Exclude OTC (Pink Sheet) securities
+  min_price: 1.0            # Minimum share price filter (USD)
+
+data:
+  timeframe: "1Min"         # Bar resolution sent to Alpaca
+  lookback_bars: 60         # How many bars to fetch per symbol per cycle
+
+model:
+  path: ""                  # Absolute path to a trained model file (leave blank for rule-based)
+  buy_threshold: 0.6        # Minimum predicted probability to trigger a BUY
+  sell_threshold: 0.4       # Maximum predicted probability to trigger a SELL
+
+risk:
+  max_open_positions: 20    # Hard cap on simultaneous open positions
+  usd_per_trade: 500.0      # USD notional per new entry
+  stop_loss_pct: 0.02       # Stop-loss as fraction of entry price (2%)
+  take_profit_pct: 0.04     # Take-profit as fraction of entry price (4%)
+  max_daily_loss_pct: 0.05  # Halt trading if daily P&L drops below -5% of equity
+
+engine:
+  loop_interval_seconds: 60  # Seconds between each trading cycle
+  log_level: "INFO"          # Logging verbosity: DEBUG | INFO | WARNING | ERROR
